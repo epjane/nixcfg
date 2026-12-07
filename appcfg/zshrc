@@ -336,6 +336,9 @@ export WORDCHARS=
 unsetopt AUTO_REMOVE_SLASH
 setopt AUTO_PARAM_SLASH
 
+#prioritize matching case for tab complete, and if none found try any case:
+zstyle ':completion:*' matcher-list 'm:{a-z}={a-z}' 'm:{a-zA-Z}={A-Za-z}'
+
 
 # Plugins
 plugins=(z autosuggestions syntax-highlighting) #must load syntax-highlighting last
