@@ -189,10 +189,6 @@ mkdir -p ~/.config/wireplumber/wireplumber.conf.d/
 echo 'node.features.audio.control-port: true' > ~/.config/wireplumber/wireplumber.conf.d/my-midi.conf
 ```
 
-### AirVPN
-
-Replace MullvadVPN with AirVPN
-
 ### Paths
 
 Find a way to replace absolute paths to this repo (`~/git/epjane/nixcfg/foo`) with relative ones (`./foo`).

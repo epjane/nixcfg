@@ -139,6 +139,7 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
+    eddie #AirVPN
 #    wget
     appimage-run
     # https://discourse.nixos.org/t/mounting-of-camera-not-working-gphoto2-canon-camera/24038/6
@@ -184,9 +185,6 @@
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether:
   # networking.firewall.enable = false;
-
-  services.mullvad-vpn.enable = true;
-  services.mullvad-vpn.package = pkgs.mullvad-vpn;
 
 #  virtualisation.virtualbox.host.enable = true;
 #  users.extraGroups.vboxusers.members = [ "user-with-access-to-virtualbox" ];
