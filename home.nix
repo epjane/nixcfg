@@ -53,6 +53,7 @@ in
     vscodium-fhs
     thonny
     godot
+    arduino-ide
 
     # Documents
     libreoffice
@@ -64,6 +65,7 @@ in
     firefox
     ungoogled-chromium
     arp-scan
+    nmap
 
     # Security
     keepassxc
