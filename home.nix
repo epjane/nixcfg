@@ -1,10 +1,5 @@
 { config, pkgs, lib, ... }:
 
-with import <nixpkgs> {};
-with builtins;
-with lib;
-with import <home-manager/modules/lib/dag.nix> { inherit lib; };
-
 let
   freerdp-fixed = pkgs.freerdp.overrideAttrs (old: {
     version = "3.33.1";
@@ -50,7 +45,6 @@ in
     # Coding
     python3
     go
-    vscodium-fhs
     thonny
     godot
     arduino-ide
@@ -283,6 +277,24 @@ in
         identityFile = "~/.ssh/confuzer";
       };
     };
+  };
+
+  programs.vscodium = {
+    enable = true;
+    package = pkgs.vscodium;
+
+    profiles.default.extensions = with pkgs.nix-vscode-extensions.open-vsx; [
+      jnoortheen.nix-ide #nix
+      mads-hartmann.bash-ide-vscode #bash
+      timonwong.shellcheck #bash
+      ms-python.python #python
+      detachhead.basedpyright #python
+      golang.go #golang
+      esbenp.prettier-vscode #html/css/js/ts
+      dbaeumer.vscode-eslint #html/css/js/ts
+      vue.volar #vuejs
+      ms-azuretools.vscode-docker #docker
+    ];
   };
 
   dconf.settings = {

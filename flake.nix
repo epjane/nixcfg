@@ -7,9 +7,10 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     musnix.url = "github:musnix/musnix";
     flake-programdb.url = "github:tejing1/flake-programdb";
+    nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
   };
 
-  outputs = { self, nixpkgs, home-manager, nixos-hardware, musnix, flake-programdb }: {
+  outputs = { self, nixpkgs, home-manager, nixos-hardware, musnix, flake-programdb, nix-vscode-extensions }: {
     nixosConfigurations = {
       # stateVersion determines the NixOS release from which the default
       # settings for stateful data, like file locations and database versions
@@ -24,6 +25,11 @@
           { system.stateVersion = stateVersion; }
           ./configuration.nix
           ./hardware-configuration.nix
+          {
+            nixpkgs.overlays = [
+              nix-vscode-extensions.overlays.default
+            ];
+          }
           home-manager.nixosModules.home-manager {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
