@@ -75,10 +75,12 @@ in
     steam-run-free
     prismlauncher #minecraft
 
-    # Drawing
+    # Photo/Drawing
     krita
     kdePackages.kolourpaint
     xournalpp
+    inkscape
+    filmulator
 
     # Video
     kdePackages.kdenlive
@@ -329,6 +331,7 @@ in
     # Set GNOME to Dark Mode
     "org/gnome/shell" = {
       gtk-theme = "Adwaita-dark";  # Change to Dark Mode theme
+      always-show-log-out = true; # Bring back the logout button when there's 1 user
       disable-user-extensions = false;
       disabled-extensions = [];
       enabled-extensions = [

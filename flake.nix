@@ -8,9 +8,10 @@
     musnix.url = "github:musnix/musnix";
     flake-programdb.url = "github:tejing1/flake-programdb";
     nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
+    filmulator.url = "git+https://codeberg.org/epjane/nix-filmulator";
   };
 
-  outputs = { self, nixpkgs, home-manager, nixos-hardware, musnix, flake-programdb, nix-vscode-extensions }: {
+  outputs = inputs@{ self, nixpkgs, home-manager, nixos-hardware, musnix, flake-programdb, nix-vscode-extensions, filmulator }: {
     nixosConfigurations = {
       # stateVersion determines the NixOS release from which the default
       # settings for stateful data, like file locations and database versions
@@ -33,6 +34,9 @@
           home-manager.nixosModules.home-manager {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
+            nixpkgs.overlays = [(final: prev: {
+              filmulator = inputs.filmulator.packages.${prev.stdenv.hostPlatform.system}.default;
+            })];
             home-manager.users.user = {
               imports = [ ./home.nix ];
               home.stateVersion = stateVersion;
