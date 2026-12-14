@@ -198,6 +198,9 @@ Used to work before switching to flakes, but now the `./` path is inside the nix
 
 Using flakes, define different configs for different machines, giving each a folder with configuration.nix, hardware-configuration.nix, home.nix, etc.
 
+NixOS on refuzer
+maybe use disko to partition disk
+
 ### Modules
 
 Break out individual software into modules, for example:

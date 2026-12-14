@@ -3,12 +3,27 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
-    nixos-hardware.url = "github:NixOS/nixos-hardware";
-    musnix.url = "github:musnix/musnix";
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    musnix = {
+      url = "github:musnix/musnix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-vscode-extensions = {
+      url = "github:nix-community/nix-vscode-extensions";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    filmulator = {
+      url = "git+https://codeberg.org/epjane/nix-filmulator";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     flake-programdb.url = "github:tejing1/flake-programdb";
-    nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
-    filmulator.url = "git+https://codeberg.org/epjane/nix-filmulator";
   };
 
   outputs = inputs@{ self, nixpkgs, home-manager, nixos-hardware, musnix, flake-programdb, nix-vscode-extensions, filmulator }: {
