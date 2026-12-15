@@ -81,66 +81,6 @@ gpg --edit-key jane@vandymail.com
 
 ## Upgrade
 
-### 25.05 to 26.05
-
-Check the current channel versions:
-
-```bash
-sudo nix-channel --list
-nix-channel --list
-```
-
-Add the new channel:
-
-```bash
-sudo nix-channel --add https://channels.nixos.org/nixos-26.05 nixos
-sudo nix-channel --update
-```
-
-```bash
-nix-instantiate --eval -E '(import <nixpkgs> {}).lib.version'
-```
-
-Edit `configuration.nix` (don't nixos-rebuild switch after!) and replace:
-
-```nix
-  home-manager = builtins.fetchTarball https://github.com/nix-community/home-manager/archive/release-25.05.tar.gz;
-```
-
-with:
-
-```nix
-  home-manager = builtins.fetchTarball https://github.com/nix-community/home-manager/archive/release-26.05.tar.gz;
-```
-
-Update the channel and build without switching:
-
-```bash
-sudo nix-channel --update
-sudo nixos-rebuild build
-```
-
-Make sure the build succeeds, then switch to it:
-
-```bash
-sudo nixos-rebuild switch
-```
-
-Verify that the versions are updated:
-
-```bash
-sudo nix-channel --list
-nix-channel --list
-```
-
-Update home manager:
-
-```bash
-nix-shell -p home-manager --command 'home-manager switch'
-```
-
-Resolve any warnings or changed config paths and rebuild, until everthing is fixed.
-
 ### Migrate to Flakes
 
 <https://phip1611.de/blog/migrate-stock-nixos-configuration-to-flake/>
@@ -159,6 +99,30 @@ rm ~/.config/home-manager/ -rf
 Add `nix.settings.experimental-features = "nix-command flakes";` to configuration.nix
 
 Now home-manager rebuilds are managed as part of the flake rebuild, and configured to share nixpkgs with the system.
+
+### 26.05 to 26.11
+
+In `flake.nix`, change this:
+
+```nix
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+```
+
+to this:
+
+```nix
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+```
+
+Then run `rb`, which is aliased to `sudo nixos-rebuild switch --flake /home/user/git/epjane/nixcfg/`.
 
 ## TODO
 

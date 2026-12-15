@@ -6,7 +6,7 @@
 
 {
   # Flakes
-  nix.settings.experimental-features = "nix-command flakes";
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   # Bootloader
   boot.loader.systemd-boot.enable = true;
@@ -102,7 +102,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true; #allow jack applications to use pipewire
     #media-session.enable = true;
   };
 
@@ -139,9 +138,12 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
+    pipewire.jack #run jack apps with pw-jack
+
     eddie #AirVPN
-#    wget
+
     appimage-run
+
     # https://discourse.nixos.org/t/mounting-of-camera-not-working-gphoto2-canon-camera/24038/6
     gphoto2
     gphoto2fs
@@ -149,6 +151,7 @@
     ydotool
     libinput-gestures
   ];
+
   programs.gphoto2.enable = true;
   programs.ydotool.enable = true;
   services.libinput.enable = true;
