@@ -44,6 +44,18 @@
           {
             nixpkgs.overlays = [
               nix-vscode-extensions.overlays.default
+
+              (final: prev: {
+                eddie = prev.eddie.overrideAttrs (old: {
+                  postFixup = (old.postFixup or "") + ''
+                    cp -L ${final.mono}/bin/mono $out/lib/eddie-ui/mono
+                    chmod +x $out/lib/eddie-ui/mono
+
+                    substituteInPlace $out/bin/eddie-ui --replace-fail \
+                      '${final.mono}/bin/mono' "$out/lib/eddie-ui/mono"
+                  '';
+                });
+              })
             ];
           }
           home-manager.nixosModules.home-manager {
