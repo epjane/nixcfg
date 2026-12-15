@@ -48,6 +48,7 @@ in
     thonny
     godot
     arduino-ide
+    nixfmt
 
     # Documents
     libreoffice
