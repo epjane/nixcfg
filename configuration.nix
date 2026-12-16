@@ -2,17 +2,26 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
   # Flakes
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   # Bootloader
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  boot.initrd.luks.devices."luks-25fef4c3-6b56-4797-b310-302cbd9d86f2".device = "/dev/disk/by-uuid/25fef4c3-6b56-4797-b310-302cbd9d86f2";
+  boot.initrd.luks.devices."luks-25fef4c3-6b56-4797-b310-302cbd9d86f2".device =
+    "/dev/disk/by-uuid/25fef4c3-6b56-4797-b310-302cbd9d86f2";
   networking.hostName = "f12"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
@@ -52,15 +61,15 @@
   services.xserver.xkb = {
     layout = "us";
     variant = "";
-#    options = "rctrl:ends,ralt:home";
+    # options = "rctrl:ends,ralt:home";
   };
-#  console.useXkbConfig = true;
+  # console.useXkbConfig = true;
 
-#  services.xserver.xkbOptions = [
-#  services.xserver.xkbExtraConfig = ''
-#      key <RALT> {        [ Home ] };    # Change Right Alt to Home
-#      key <RCTL> {        [ End ] };     # Change Right Ctrl to End
-#    '';
+  # services.xserver.xkbOptions = [
+  # services.xserver.xkbExtraConfig = ''
+  #     key <RALT> {        [ Home ] };    # Change Right Alt to Home
+  #     key <RCTL> {        [ End ] };     # Change Right Ctrl to End
+  #   '';
 
   #https://unix.stackexchange.com/questions/377600/in-nixos-how-to-remap-caps-lock-to-control/776816#776816
   services.keyd = {
@@ -79,7 +88,7 @@
 
             rightalt = "home";
             rightcontrol = "end";
-#            "meta+semicolon" = "command(/toggle-top.sh)";
+            # "meta+semicolon" = "command(/toggle-top.sh)";
           };
         };
       };
@@ -102,45 +111,66 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    #media-session.enable = true;
+    # media-session.enable = true;
+    extraConfig.pipewire."92-low-latency" = {
+      "context.properties" = {
+        # to check current settings: pw-metadata -n settings
+        # after rebuilding: systemctl restart --user pipewire.service
+        "default.clock.rate" = 48000;
+        "default.clock.quantum" = 128; # was 1024
+        "default.clock.min-quantum" = 128; # was 32
+        "default.clock.max-quantum" = 128; # was 2048
+      };
+    };
   };
+
+  # musnix
+  musnix.enable = true;
+
+  # the latency seems fine without the musnix kernel, so the following is not needed:
+  # musnix.kernel.realtime = true; # enable PREEMPT_RT kernel, this fails to provide i915 module
+  # hardware.intelgpu.loadInInitrd = false; # disable loading i915 early in initrd
+  # boot.kernelParams = [
+  #   "xe.force_probe=a7a9" # force using xe graphics driver
+  #   "i915.force_probe=!a7a9" # disable i915
+  # ];
 
   programs.zsh.enable = true;
   users.defaultUserShell = pkgs.zsh;
 
   # User account
-  users.users.user = { #username is "user"
+  users.users.user = {
+    # username is "user"
     isNormalUser = true;
     description = "Jane V.";
-    extraGroups = [ "networkmanager" "wheel" "audio" "dialout" "docker" "input" "ydotool" ];
-#    packages = with pkgs; [
-#    ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "audio"
+      "dialout"
+      "docker"
+      "input"
+      "ydotool"
+    ];
+    # packages = with pkgs; [
+    # ];
   };
 
-  # musnix
-  musnix.enable = true;
-#  musnix.kernel.realtime = true; #this doesn't work with the intel GPU drivers (i915)
-#  boot.initrd.kernelModules = lib.mkForce [ ]; #disable i915 so that musnix.kernel.realtime works
-#  boot.kernelPackages = pkgs.linuxPackages-rt_latest; #this works with i915 but causes wifi to fail after sleep
-#  boot.kernelPackages = pkgs.linuxPackages_rt_6_1; #this works with i915, wifi TODO #not available on 26.05
-#  boot.kernelPackages = pkgs.linuxPackages_rt_5_10; #TODO try
-
-  # Firefox
-  #programs.firefox.enable = true;
-  
   # Exceptions to unfree packages must be managed here since home-manager is configured to use system nixpkgs
-  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-    "SpaceCadetPinball"
-    "unrar"
-    "reaper"
-  ];
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
+    builtins.elem (lib.getName pkg) [
+      "SpaceCadetPinball"
+      "unrar"
+      "reaper"
+    ];
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-    pipewire.jack #run jack apps with pw-jack
+    pipewire.jack # run jack apps with pw-jack
 
-    eddie #AirVPN
+    eddie # AirVPN
 
     appimage-run
 
@@ -184,13 +214,15 @@
   # services.openssh.enable = true;
 
   # Open ports in the firewall
-  networking.firewall.allowedTCPPorts = [ 1623 ];
+  networking.firewall.allowedTCPPorts = [
+    # 1623 # pico-walk game server
+  ];
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether:
   # networking.firewall.enable = false;
 
-#  virtualisation.virtualbox.host.enable = true;
-#  users.extraGroups.vboxusers.members = [ "user-with-access-to-virtualbox" ];
+  # virtualisation.virtualbox.host.enable = true;
+  # users.extraGroups.vboxusers.members = [ "user-with-access-to-virtualbox" ];
 
   virtualisation.docker = {
     enable = true;
