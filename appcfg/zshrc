@@ -102,7 +102,7 @@ function command_not_found_handler() {
 }
 
 # Double ESC: prepend/remove sudo
-sudo-command-line() {
+function sudo-command-line() {
   [[ -z $BUFFER ]] && zle up-history
 
   if [[ $BUFFER == sudo\ * ]]; then
@@ -200,7 +200,7 @@ alias l="ls -lah"
 
 # Functions
 unalias l
-l(){
+function l(){
     cols=`tput cols`
     if [[ $# -eq 0 ]]; then
 	      l .
@@ -227,7 +227,7 @@ l(){
     done
 }
 
-open(){
+function open(){
     if [[ "$#" -eq 1 ]] && echo "$1" | grep "\.html$" > /dev/null; then
         #browser=`xdg-settings get default-web-browser`
 	#kreadconfig5 --file /usr/share/applications/$browser --group "Desktop Action new-window" --key Exec
@@ -239,7 +239,7 @@ open(){
     fi
 }
 
-f(){
+function f(){
     fm=nautilus
     #fm=nemo
     #fm=dolphin
@@ -250,7 +250,7 @@ f(){
     fi
 }
 
-co(){
+function co(){
     co=codium
     if [[ $# == 0 ]]
     then
@@ -269,7 +269,7 @@ co(){
     fi
 }
 
-my-git-clone(){
+function my-git-clone(){
     url="$1"
     repo="$(basename -s .git "$url")"
     username="$(basename "$(dirname "$url")")"
@@ -279,12 +279,28 @@ my-git-clone(){
     cd "$repo"
 }
 
-wind(){
+function wind(){
     find $@ | wc -l
 }
 
+function nix-try() {
+  # $1 should be either the package or the command
+  # e.g. konsole or kdePackages.konsole
+  command="$1"
+  command-not-found "$command" #display for user
 
-activate(){
+  # e.g. konsole -> kdePackages.konsole
+  pkg="$(command-not-found "$command" 2>&1 | tail -1 | grep '^ *nix-shell' | awk '{print $3}')"
+
+  if [[ -z "$pkg" ]]; then
+    pkg="$1"
+    command="${pkg##*.}" # e.g. kdePackages.konsole -> konsole
+  fi
+  nix-shell -p "$pkg" --command "$command"
+}
+
+
+function activate(){
     if [[ $# == 0 ]]; then
         source ".venv/bin/activate"
     else

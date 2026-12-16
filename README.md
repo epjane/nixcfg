@@ -126,10 +126,6 @@ Then run `rb`, which is aliased to `sudo nixos-rebuild switch --flake /home/user
 
 ## TODO
 
-### Terminal
-
-Touchscreen scroll on terminal
-
 ### Steam
 
 Install Steam and test some games

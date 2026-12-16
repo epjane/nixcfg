@@ -55,6 +55,7 @@ in
     freerdp-fixed
 
     # Coding
+    kdePackages.konsole
     python3
     go
     thonny
@@ -238,6 +239,21 @@ in
   home.file.".vst".source = "${config.home.path}/lib/vst";
   home.file.".vst3".source = "${config.home.path}/lib/vst3";
 
+  xdg.configFile."konsolerc".text = ''
+    MenuBar=Disabled
+
+    [General]
+    ConfigVersion=1
+
+    [UiSettings]
+    ColorScheme=
+  '';
+
+  xdg.terminal-exec = {
+    enable = true;
+    settings.default = [ "org.kde.konsole.desktop" ];
+  };
+
   programs.gpg.enable = true;
 
   services.gpg-agent = {
@@ -315,6 +331,7 @@ in
     ];
   };
 
+  dconf.enable = true;
   dconf.settings = {
     # no error but doesn't work, used keyd in configuration.nix instead:
     # "org/gnome/desktop/input-sources/xkb-options" = {
@@ -388,7 +405,7 @@ in
     # Terminal keybinding (Super + Return)
     "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/terminal" = {
       name = "Terminal";
-      command = "kgx";
+      command = "konsole";
       binding = "<Super>Return";
     };
 
@@ -462,6 +479,7 @@ in
       binding = "<Super><Alt>b";
     };
 
+    # VSCodium (Super + I)
     "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/vscodium" = {
       name = "VSCodium";
       command = "codium";

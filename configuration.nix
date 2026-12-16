@@ -138,6 +138,11 @@
   programs.zsh.enable = true;
   users.defaultUserShell = pkgs.zsh;
 
+  programs.nautilus-open-any-terminal = {
+    enable = true;
+    terminal = "konsole";
+  };
+
   # User account
   users.users.user = {
     # username is "user"
