@@ -134,10 +134,6 @@ Touchscreen scroll on terminal
 
 Install Steam and test some games
 
-### Reaper
-
-Try Reaper DAW with USB MIDI keyboard and get the latency to be low with realtime kernel
-
 ### OBS Studio
 
 ### Sound Recording
