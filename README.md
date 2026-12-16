@@ -132,10 +132,6 @@ Install Steam and test some games
 
 ### OBS Studio
 
-### Sound Recording
-
-Try to record desktop audio with Audacity, or install a sound recorder app
-
 ### Syncthing
 
 ### midi

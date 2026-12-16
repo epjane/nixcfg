@@ -104,6 +104,9 @@ in
     reaper-pw-jack # reaper # unfree
     qpwgraph
     audacity
+    tenacity
+    pulseaudio # provides parecord and pactl
+    reco # gui to record mic/system
 
     # LV2 Plugins
     mda_lv2
