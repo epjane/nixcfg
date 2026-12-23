@@ -415,7 +415,7 @@ in
     # File Explorer keybinding (Super + E)
     "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/file-explorer" = {
       name = "File Explorer";
-      command = "nautilus";
+      command = "nautilus --new-window";
       binding = "<Super>e";
     };
 
@@ -489,7 +489,6 @@ in
       binding = "<Super>i";
     };
 
-    # Unbind Super + S from opening the Quick Settings menu
     "org/gnome/shell/keybindings" = {
       toggle-quick-settings = [ ]; # Unbind Super + S from the Quick Settings menu
     };
@@ -519,6 +518,9 @@ in
       move-to-workspace-8 = [ "<Super><Alt>8" ];
       move-to-workspace-9 = [ "<Super><Alt>9" ];
       move-to-workspace-10 = [ "<Super><Alt>0" ];
+
+      begin-resize = [ "<Super>comma" ]; # Super+, to resize windows
+      begin-move   = [ "<Super>period" ]; # Super+. to move windows
     };
 
     # Unbind Super+number from GNOME Shell pinned app shortcuts
