@@ -97,8 +97,9 @@ in
     filmulator
 
     # Video
-    kdePackages.kdenlive
     vlc
+    kdePackages.kdenlive
+    obs-studio
 
     # Music
     reaper-pw-jack # reaper # unfree
@@ -332,6 +333,18 @@ in
       vue.volar # vuejs
       ms-azuretools.vscode-docker # docker
     ];
+  };
+
+  systemd.user.services.set-mic-volume = {
+    Unit = {
+      Description = "Set microphone volume";
+      After = [ "pipewire.service" "wireplumber.service" ];
+    };
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.pamixer}/bin/pamixer --default-source --set-volume 30";
+    };
+    Install.WantedBy = [ "default.target" ];
   };
 
   dconf.enable = true;
