@@ -2,7 +2,12 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
   # Flakes
@@ -10,6 +15,13 @@
     "nix-command"
     "flakes"
   ];
+
+  boot.supportedFilesystems = [ "zfs" ];
+  # REQUIRED: ZFS won't work without a hostId.
+  # Generate with: head -c4 /dev/urandom | od -A none -t x4
+  networking.hostId = "49a053b5";
+  boot.zfs.extraPools = [ "stack" ];
+  boot.zfs.devNodes = "/dev/disk/by-id";
 
   # Use the GRUB 2 boot loader.
   boot.loader.grub.enable = true;
