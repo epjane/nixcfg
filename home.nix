@@ -244,6 +244,9 @@ in
   home.file.".vst3".source = "${config.home.path}/lib/vst3";
 
   xdg.configFile."konsolerc".text = ''
+    [Desktop Entry]
+    DefaultProfile=Unlimited.profile
+
     MenuBar=Disabled
 
     [General]
@@ -251,6 +254,14 @@ in
 
     [UiSettings]
     ColorScheme=
+  '';
+
+  xdg.dataFile."konsole/Unlimited.profile".text = ''
+    [General]
+    Name=Unlimited
+
+    [Scrolling]
+    HistoryMode=2
   '';
 
   xdg.terminal-exec = {
