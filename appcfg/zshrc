@@ -142,6 +142,8 @@ NIXCFG="$HOME/git/epjane/nixcfg/"
 alias rb="sudo nixos-rebuild switch --flake $NIXCFG" #Re-Build
 alias nf="nano $NIXCFG/configuration.nix && rb" #Nix conFig
 alias hm="nano $NIXCFG/home.nix && rb" #Home Manager
+#Re-Build Refuzer
+alias rbr='nixos-rebuild switch --flake /home/user/git/epjane/nixcfg/#refuzer --target-host refuzer --build-host refuzer --ask-elevate-password --sudo'
 
 # clipboard
 alias c="wl-copy"

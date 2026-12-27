@@ -8,8 +8,8 @@ Start with a fresh install of [NixOS](https://nixos.org/download/#nixos) (Graphi
 nix-shell -p git --command 'git clone https://codeberg.org/epjane/nixcfg ~/git/epjane/nixcfg'
 #look in /etc/nixos/configuration.nix for stateVersion and boot.initrd.luks.devices
 #change stateVersion in flake.nix to match
-#change boot.initrd.luks.devices in configuration.nix to match
-#copy /etc/nixos/hardware-configuration.nix to hardware-configuration.nix
+#change boot.initrd.luks.devices in hosts/f12/configuration.nix to match
+cp /etc/nixos/hardware-configuration.nix ~/git/epjane/nixcfg/hosts/f12/hardware-configuration.nix
 sudo nixos-rebuild switch --flake ~/git/epjane/nixcfg
 ```
 
@@ -28,19 +28,6 @@ settings -> advanced -> move removed files to trash
 
 ### saber
 log in with nextcloud
-
-### mullvad
-log in
-set location
-vpn settings:
-  launch on startup
-  auto-connect
-  wireguard
-user interface settings:
-  start minimized
-
-.config/Mullvad\ VPN/gui_settings.json
-.config/autostart/mullvad-vpn.desktop -> /run/current-system/sw/share/applications/mullvad-vpn.desktop
 
 ### firefox
 duckduckgo
@@ -132,6 +119,8 @@ Install Steam and test some games
 
 ### OBS Studio
 
+set up all the settings and do a test stream/recording, taking notes
+
 ### Syncthing
 
 ### midi
@@ -145,13 +134,6 @@ echo 'node.features.audio.control-port: true' > ~/.config/wireplumber/wireplumbe
 
 Find a way to replace absolute paths to this repo (`~/git/epjane/nixcfg/foo`) with relative ones (`./foo`).
 Used to work before switching to flakes, but now the `./` path is inside the nix store copy instead of the actual dir.
-
-### per-host configs
-
-Using flakes, define different configs for different machines, giving each a folder with configuration.nix, hardware-configuration.nix, home.nix, etc.
-
-NixOS on refuzer
-maybe use disko to partition disk
 
 ### Modules
 

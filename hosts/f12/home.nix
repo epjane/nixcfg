@@ -237,7 +237,7 @@ in
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/git/epjane/nixcfg/appcfg/nethackrc";
   home.file.".tmux.conf".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/git/epjane/nixcfg/appcfg/tmux.conf";
-  home.file.".config/libinput-gestures.conf".source = ./appcfg/libinput-gestures.conf;
+  home.file.".config/libinput-gestures.conf".source = ../../appcfg/libinput-gestures.conf;
 
   home.file.".lv2".source = "${config.home.path}/lib/lv2";
   home.file.".vst".source = "${config.home.path}/lib/vst";

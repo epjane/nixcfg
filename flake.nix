@@ -39,8 +39,8 @@
         system = "x86_64-linux";
         modules = [
           { system.stateVersion = stateVersion; }
-          ./configuration.nix
-          ./hardware-configuration.nix
+          hosts/f12/configuration.nix
+          hosts/f12/hardware-configuration.nix
           {
             nixpkgs.overlays = [
               nix-vscode-extensions.overlays.default
@@ -65,7 +65,7 @@
               filmulator = inputs.filmulator.packages.${prev.stdenv.hostPlatform.system}.default;
             })];
             home-manager.users.user = {
-              imports = [ ./home.nix ];
+              imports = [ hosts/f12/home.nix ];
               home.stateVersion = stateVersion;
             };
           }
@@ -73,6 +73,22 @@
           musnix.nixosModules.musnix
           flake-programdb.nixosModules.flake-programdb
           { flake-programdb.enable = true; } #fix command-not-found for flakes
+        ];
+      };
+      refuzer = let stateVersion = "26.11"; in nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          { system.stateVersion = stateVersion; }
+          hosts/refuzer/configuration.nix
+          hosts/refuzer/hardware-configuration.nix
+          # home-manager.nixosModules.home-manager {
+          #   home-manager.useGlobalPkgs = true;
+          #   home-manager.useUserPackages = true;
+          #   home-manager.users.user = {
+          #     imports = [ hosts/refuzer/home.nix ];
+          #     home.stateVersion = stateVersion;
+          #   };
+          # }
         ];
       };
     };
