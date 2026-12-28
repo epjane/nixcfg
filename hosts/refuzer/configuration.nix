@@ -3,26 +3,24 @@
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
 {
-  config,
   pkgs,
-  lib,
+  user,
   ...
 }:
 
 {
-  # Flakes
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-
   imports = [
-    ./confuzer-backup.nix # zfs backup from confuzer
-    ./refuzer-access.nix # read-only access to backup files
-    ./portfwd-healthcheck.nix # healthcheck for port 443
-    ../../common/zfs-zed.nix # ZFS events -> ntfy
-    ../../common/smart.nix # SMART warnings -> ntfy
-    ../../common/smart-history.nix # log timestamped smart data
+    ../../common/flakes.os.nix # "experimental" flake features
+    ../../common/locale.os.nix # language and localization
+    ../../common/ssh-server.os.nix # SSH server and firewall port 22
+    ../../common/no-sleep.os.nix # prevent the server from sleeping/hibernating
+    ../../common/zfs-zed.os.nix # ZFS events -> ntfy
+    ../../common/smart.os.nix # SMART warnings -> ntfy
+    ../../common/smart-history.os.nix # log timestamped smart data
+
+    ./modules/confuzer-backup.os.nix # zfs backup from confuzer
+    ./modules/refuzer-access.os.nix # read-only access to backup files
+    ./modules/portfwd-healthcheck.os.nix # healthcheck for port 443
   ];
 
   boot.supportedFilesystems = [ "zfs" ];
@@ -49,21 +47,6 @@
 
   # Set your time zone.
   time.timeZone = "America/New_York";
-
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_US.UTF-8";
-    LC_IDENTIFICATION = "en_US.UTF-8";
-    LC_MEASUREMENT = "en_US.UTF-8";
-    LC_MONETARY = "en_US.UTF-8";
-    LC_NAME = "en_US.UTF-8";
-    LC_NUMERIC = "en_US.UTF-8";
-    LC_PAPER = "en_US.UTF-8";
-    LC_TELEPHONE = "en_US.UTF-8";
-    LC_TIME = "en_US.UTF-8";
-  };
 
   # Enable the GNOME Desktop Environment.
   services.displayManager.gdm.enable = true;
@@ -94,7 +77,7 @@
   # services.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users."user" = {
+  users.users.${user} = {
     isNormalUser = true;
     description = "user";
     extraGroups = [
@@ -129,13 +112,8 @@
 
   # List services that you want to enable:
 
-  # Enable the OpenSSH daemon.
-  services.openssh.enable = true;
-
   # Open ports in the firewall.
-  networking.firewall.allowedTCPPorts = [
-    22 # ssh
-  ];
+  networking.firewall.allowedTCPPorts = [ ];
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
@@ -144,10 +122,4 @@
   # (/run/current-system/configuration.nix). This is useful in case you
   # accidentally delete configuration.nix.
   # system.copySystemConfiguration = true;
-
-  # disable sleep/suspend
-  systemd.targets.sleep.enable = false;
-  systemd.targets.suspend.enable = false;
-  systemd.targets.hibernate.enable = false;
-  systemd.targets.hybrid-sleep.enable = false;
 }

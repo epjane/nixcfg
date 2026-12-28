@@ -1,33 +1,32 @@
 {
-  config,
   pkgs,
-  lib,
+  user,
   ...
 }:
 
 {
   programs.home-manager.enable = true;
-  home.username = "user";
-  home.homeDirectory = "/home/user";
+  home.username = user;
+  home.homeDirectory = "/home/${user}";
 
   imports = [
-    ./default-apps.nix # mime types
-    ./konsole.nix # replace gnome console with KDE konsole
-    ./gpg.nix # gpg config (used for signing git commits)
-    ./git.nix # git config, identity, and aliases
-    ./ssh.nix # ssh hosts and config
-    ./freerdp.nix # freerdp with a local patch to get it to work
-    ./vscodium.nix # IDE and plugins
-    ./audio.nix # VST/LV2 plugins, mic volume, etc.
-    ./gnome.nix # gnome extensions, keyboard shortcuts, and UI settings
+    ../../common/default-apps.home.nix # mime types
+    ../../common/konsole.home.nix # replace gnome console with KDE konsole
+    ../../common/zsh.home.nix # zsh config and plugins
+    ../../common/gpg.home.nix # gpg config (used for signing git commits)
+    ../../common/git.home.nix # git config, identity, and aliases
+    ../../common/tmux.home.nix # tmux config
+    ../../common/freerdp.home.nix # freerdp with a local patch to get it to work
+    ../../common/vscodium.home.nix # IDE and plugins
+    ../../common/nethack.home.nix # nethack game
+    ../../common/audio.home.nix # VST/LV2 plugins, mic volume, etc.
+    ../../common/gestures.home.nix # libinput-gestures config file
+    ../../common/gnome.home.nix # gnome extensions, keyboard shortcuts, and UI settings
+
+    ./modules/ssh-client.home.nix # ssh hosts and config
   ];
 
   home.packages = with pkgs; [
-    # Zsh
-    zsh-autosuggestions
-    zsh-syntax-highlighting
-    zsh-z
-
     # Utils
     file
     wl-clipboard
@@ -35,7 +34,6 @@
     unzip
     htop
     glances
-    tmux
     jq
     meld
     trashy
@@ -70,7 +68,6 @@
 
     # Games
     aisleriot
-    nethack
     space-cadet-pinball # unfree, requires unrar (also unfree)
     steam-run-free
     prismlauncher # minecraft
@@ -87,14 +84,4 @@
     kdePackages.kdenlive
     obs-studio
   ];
-
-  programs.zsh.enable = false; # don't autogenerate ~/.zshrc
-
-  home.file.".zshrc".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/git/epjane/nixcfg/appcfg/zshrc";
-  home.file.".nethackrc".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/git/epjane/nixcfg/appcfg/nethackrc";
-  home.file.".tmux.conf".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/git/epjane/nixcfg/appcfg/tmux.conf";
-  home.file.".config/libinput-gestures.conf".source = ../../appcfg/libinput-gestures.conf;
 }

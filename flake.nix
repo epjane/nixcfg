@@ -26,71 +26,103 @@
     flake-programdb.url = "github:tejing1/flake-programdb";
   };
 
-  outputs = inputs@{ self, nixpkgs, home-manager, nixos-hardware, musnix, flake-programdb, nix-vscode-extensions, filmulator }: {
-    nixosConfigurations = {
-      # stateVersion determines the NixOS release from which the default
-      # settings for stateful data, like file locations and database versions
-      # on your system were taken. It‘s perfectly fine and recommended to leave
-      # this value at the release version of the first install of this system.
-      # Before changing this value read the documentation for this option
-      # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-      # keep the value from initial install, even though nixpkgs has been upgraded
-      f12 = let stateVersion = "25.05"; in nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          { system.stateVersion = stateVersion; }
-          hosts/f12/configuration.nix
-          hosts/f12/hardware-configuration.nix
-          {
-            nixpkgs.overlays = [
-              nix-vscode-extensions.overlays.default
+  outputs =
+    inputs@{
+      self,
+      nixpkgs,
+      home-manager,
+      nixos-hardware,
+      musnix,
+      flake-programdb,
+      nix-vscode-extensions,
+      filmulator,
+    }:
+    let
+      repoDir = "/home/user/git/epjane/nixcfg";
+    in
+    {
+      nixosConfigurations = {
+        # stateVersion determines the NixOS release from which the default
+        # settings for stateful data, like file locations and database versions
+        # on your system were taken. It‘s perfectly fine and recommended to leave
+        # this value at the release version of the first install of this system.
+        # Before changing this value read the documentation for this option
+        # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
+        # keep the value from initial install, even though nixpkgs has been upgraded
+        f12 =
+          let
+            stateVersion = "25.05";
+            user = "user";
+          in
+          nixpkgs.lib.nixosSystem {
+            system = "x86_64-linux";
+            specialArgs = { inherit user repoDir; };
+            modules = [
+              { system.stateVersion = stateVersion; }
+              hosts/f12/configuration.nix
+              hosts/f12/hardware-configuration.nix
+              {
+                nixpkgs.overlays = [
+                  nix-vscode-extensions.overlays.default
 
-              (final: prev: {
-                eddie = prev.eddie.overrideAttrs (old: {
-                  postFixup = (old.postFixup or "") + ''
-                    cp -L ${final.mono}/bin/mono $out/lib/eddie-ui/mono
-                    chmod +x $out/lib/eddie-ui/mono
+                  (final: prev: {
+                    eddie = prev.eddie.overrideAttrs (old: {
+                      postFixup = (old.postFixup or "") + ''
+                        cp -L ${final.mono}/bin/mono $out/lib/eddie-ui/mono
+                        chmod +x $out/lib/eddie-ui/mono
 
-                    substituteInPlace $out/bin/eddie-ui --replace-fail \
-                      '${final.mono}/bin/mono' "$out/lib/eddie-ui/mono"
-                  '';
-                });
-              })
+                        substituteInPlace $out/bin/eddie-ui --replace-fail \
+                          '${final.mono}/bin/mono' "$out/lib/eddie-ui/mono"
+                      '';
+                    });
+                  })
+                ];
+              }
+              home-manager.nixosModules.home-manager
+              {
+                home-manager.extraSpecialArgs = { inherit user repoDir; };
+                home-manager.useGlobalPkgs = true;
+                home-manager.useUserPackages = true;
+                nixpkgs.overlays = [
+                  (final: prev: {
+                    filmulator = inputs.filmulator.packages.${prev.stdenv.hostPlatform.system}.default;
+                  })
+                ];
+                home-manager.users.${user} = {
+                  imports = [ hosts/f12/home.nix ];
+                  home.stateVersion = stateVersion;
+                };
+              }
+              nixos-hardware.nixosModules.framework-12-13th-gen-intel
+              musnix.nixosModules.musnix
+              flake-programdb.nixosModules.flake-programdb
+              { flake-programdb.enable = true; } # fix command-not-found for flakes
             ];
-          }
-          home-manager.nixosModules.home-manager {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            nixpkgs.overlays = [(final: prev: {
-              filmulator = inputs.filmulator.packages.${prev.stdenv.hostPlatform.system}.default;
-            })];
-            home-manager.users.user = {
-              imports = [ hosts/f12/home.nix ];
-              home.stateVersion = stateVersion;
-            };
-          }
-          nixos-hardware.nixosModules.framework-12-13th-gen-intel
-          musnix.nixosModules.musnix
-          flake-programdb.nixosModules.flake-programdb
-          { flake-programdb.enable = true; } #fix command-not-found for flakes
-        ];
-      };
-      refuzer = let stateVersion = "26.11"; in nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          { system.stateVersion = stateVersion; }
-          hosts/refuzer/configuration.nix
-          hosts/refuzer/hardware-configuration.nix
-          # home-manager.nixosModules.home-manager {
-          #   home-manager.useGlobalPkgs = true;
-          #   home-manager.useUserPackages = true;
-          #   home-manager.users.user = {
-          #     imports = [ hosts/refuzer/home.nix ];
-          #     home.stateVersion = stateVersion;
-          #   };
-          # }
-        ];
+          };
+        refuzer =
+          let
+            stateVersion = "26.11";
+            user = "user";
+          in
+          nixpkgs.lib.nixosSystem {
+            system = "x86_64-linux";
+            specialArgs = { inherit user repoDir; };
+            modules = [
+              { system.stateVersion = stateVersion; }
+              hosts/refuzer/configuration.nix
+              hosts/refuzer/hardware-configuration.nix
+              # home-manager.nixosModules.home-manager
+              # {
+              #   home-manager.extraSpecialArgs = { inherit user repoDir; };
+              #   home-manager.useGlobalPkgs = true;
+              #   home-manager.useUserPackages = true;
+              #   home-manager.users.${user} = {
+              #     imports = [ hosts/refuzer/home.nix ];
+              #     home.stateVersion = stateVersion;
+              #   };
+              # }
+            ];
+          };
       };
     };
-  };
 }

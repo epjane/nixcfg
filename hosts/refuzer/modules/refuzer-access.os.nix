@@ -1,7 +1,5 @@
 {
-  config,
   pkgs,
-  lib,
   ...
 }:
 
@@ -53,7 +51,7 @@ in
   users.groups.www-data = {
     gid = 33;
   };
-  
+
   users.users.caddy.extraGroups = [ "www-data" ];
   systemd.services.caddy.serviceConfig.SupplementaryGroups = [ "www-data" ];
 

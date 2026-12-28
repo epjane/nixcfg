@@ -1,7 +1,6 @@
 {
-  config,
   pkgs,
-  lib,
+  user,
   ...
 }:
 
@@ -13,7 +12,7 @@ let
     snapshot_file="/var/lib/confuzer-backup/snapshot.txt"
     remote="jane@confuzer.cloud"
     port=2230
-    identity="/home/user/.ssh/confuzer"
+    identity="/home/${user}/.ssh/confuzer"
     local_pool="stack"
 
     remote_datasets="
@@ -79,15 +78,15 @@ let
 in
 {
   systemd.tmpfiles.rules = [
-    "d /var/log/confuzer-backup 0755 user users -"
-    "d /var/lib/confuzer-backup 0755 user users -"
+    "d /var/log/confuzer-backup 0755 ${user} users -"
+    "d /var/lib/confuzer-backup 0755 ${user} users -"
   ];
 
   systemd.services.confuzer-backup = {
     description = "Confuzer ZFS Backup";
     serviceConfig = {
       Type = "oneshot";
-      User = "user";
+      User = user;
       ExecStart = "${backupScriptPkg}/bin/confuzer-backup";
       StateDirectory = "confuzer-backup";
       LogsDirectory = "confuzer-backup";

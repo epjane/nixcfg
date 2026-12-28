@@ -146,22 +146,3 @@ set up all the settings and do a test stream/recording, taking notes
 mkdir -p ~/.config/wireplumber/wireplumber.conf.d/
 echo 'node.features.audio.control-port: true' > ~/.config/wireplumber/wireplumber.conf.d/my-midi.conf
 ```
-
-### Paths
-
-Find a way to replace absolute paths to this repo (`~/git/epjane/nixcfg/foo`) with relative ones (`./foo`).
-Used to work before switching to flakes, but now the `./` path is inside the nix store copy instead of the actual dir.
-
-### Modules
-
-Most of home.nix (except zsh) has been broken out into modules, configuration.nix should be too:
-
-- zsh setup (home.nix)
-- keyboard mapping
-- musnix and pipewire should be part of HM's audio.nix somehow
-- nautilus-open-any-terminal should be part of HM's konsole.nix somehow
-- allowUnfreePredicate should be a combination of some of the HM modules, like home.packages is
-- environment.systemPackages should be broken up
-- gphoto
-- libinput-gestures and ydotool
-- appimage
