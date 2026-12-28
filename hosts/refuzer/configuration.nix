@@ -12,7 +12,6 @@
   imports = [
     ../../common/flakes.os.nix # "experimental" flake features
     ../../common/locale.os.nix # language and localization
-    ../../common/ssh-server.os.nix # SSH server and firewall port 22
     ../../common/no-sleep.os.nix # prevent the server from sleeping/hibernating
     ../../common/zfs-zed.os.nix # ZFS events -> ntfy
     ../../common/smart.os.nix # SMART warnings -> ntfy
@@ -92,9 +91,6 @@
   # Install firefox.
   programs.firefox.enable = true;
 
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
-
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   # environment.systemPackages = with pkgs; [
@@ -112,9 +108,12 @@
 
   # List services that you want to enable:
 
+  # Enable the OpenSSH daemon.
+  services.openssh.enable = true; # auto opens port 22
+
   # Open ports in the firewall.
-  networking.firewall.allowedTCPPorts = [ ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
+  # networking.firewall.allowedTCPPorts = [ ];
+  # networking.firewall.allowedUDPPorts = [ ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
 
