@@ -20,9 +20,9 @@
     ./confuzer-backup.nix # zfs backup from confuzer
     ./refuzer-access.nix # read-only access to backup files
     ./portfwd-healthcheck.nix # healthcheck for port 443
-    ./zfs-zed.nix # ZFS events -> ntfy
-    ./smart.nix # SMART warnings -> ntfy
-    ./smart-history.nix # log timestamped smart data
+    ../../common/zfs-zed.nix # ZFS events -> ntfy
+    ../../common/smart.nix # SMART warnings -> ntfy
+    ../../common/smart-history.nix # log timestamped smart data
   ];
 
   boot.supportedFilesystems = [ "zfs" ];
