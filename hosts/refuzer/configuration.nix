@@ -22,6 +22,7 @@
     ./portfwd-healthcheck.nix # healthcheck for port 443
     ./zfs-zed.nix # ZFS events -> ntfy
     ./smart.nix # SMART warnings -> ntfy
+    ./smart-history.nix # log timestamped smart data
   ];
 
   boot.supportedFilesystems = [ "zfs" ];
