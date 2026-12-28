@@ -1,4 +1,3 @@
-# refuzer-access.nix
 {
   config,
   pkgs,

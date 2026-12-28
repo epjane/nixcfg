@@ -18,18 +18,22 @@ sudo nixos-rebuild switch --flake ~/git/epjane/nixcfg
 The above installs most things, but some software stil requires manual configuration, such as GUI configs and secrets.
 
 ### signal-desktop
+
 scan the QR code with phone and log in
 
 ### nextcloud-client
+
 log in
 set sync dir to ~/nextcloud (instead of ~/Nextcloud)
 settings -> general -> launch on system startup
 settings -> advanced -> move removed files to trash
 
 ### saber
+
 log in with nextcloud
 
 ### firefox
+
 duckduckgo
 disable telemetry
 side tabs
@@ -65,6 +69,19 @@ gpg --edit-key jane@vandymail.com
 > showpref
 ```
 
+### refuzer
+
+Run the following, replacing the x's with random numbers,
+and subscribe to the same topics on the NTFY mobile app.
+
+```bash
+sudo install -m 0600 /dev/null /etc/ntfy.env
+sudo sh -c 'umask 077; cat > /etc/ntfy.env' <<'EOF'
+SMART_NTFY_TOPIC=refuzer-smart-xxxxxxxx
+ZFS_NTFY_TOPIC=refuzer-zfs-xxxxxxxx
+PORTFWD_NTFY_TOPIC=refuzer-portfwd-xxxxxxxx
+EOF
+```
 
 ## Upgrade
 
@@ -137,14 +154,14 @@ Used to work before switching to flakes, but now the `./` path is inside the nix
 
 ### Modules
 
-Break out individual software into modules, for example:
- * reaper and music plugins
- * zsh setup
- * mimetypes
- * gpg
- * git
- * ssh
- * dconf
- * keyboard mapping
- * musnix and pipewire
- * libinput-gestures and ydotool (or wtype or dotool)
+Most of home.nix (except zsh) has been broken out into modules, configuration.nix should be too:
+
+- zsh setup (home.nix)
+- keyboard mapping
+- musnix and pipewire should be part of HM's audio.nix somehow
+- nautilus-open-any-terminal should be part of HM's konsole.nix somehow
+- allowUnfreePredicate should be a combination of some of the HM modules, like home.packages is
+- environment.systemPackages should be broken up
+- gphoto
+- libinput-gestures and ydotool
+- appimage
