@@ -69,6 +69,11 @@ gpg --edit-key jane@vandymail.com
 > showpref
 ```
 
+### Steam
+
+Settings -> Notifications -> disable everything in "There's a major sale"
+Settings -> Interface -> disable "Notify me about additions or changes to my games, new releases, and upcoming releases"
+
 ### refuzer
 
 Run the following, replacing the x's with random numbers,
@@ -127,22 +132,3 @@ to this:
 ```
 
 Then run `rb`, which is aliased to `sudo nixos-rebuild switch --flake /home/user/git/epjane/nixcfg/`.
-
-## TODO
-
-### Steam
-
-Install Steam and test some games
-
-### OBS Studio
-
-set up all the settings and do a test stream/recording, taking notes
-
-### Syncthing
-
-### midi
-
-```bash
-mkdir -p ~/.config/wireplumber/wireplumber.conf.d/
-echo 'node.features.audio.control-port: true' > ~/.config/wireplumber/wireplumber.conf.d/my-midi.conf
-```

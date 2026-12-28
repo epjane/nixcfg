@@ -20,6 +20,7 @@
     ../../common/gphoto.os.nix # get images from digital camera
     ../../common/audio.os.nix # pipewire and musnix
     ../../common/appimage.os.nix # appimage-run
+    ../../common/steam.os.nix # high octane gaming
 
     ./modules/keyboard-mapping.os.nix # remap keyboard keys
   ];
