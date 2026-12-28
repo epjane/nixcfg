@@ -16,6 +16,14 @@
     "flakes"
   ];
 
+  imports = [
+    ./confuzer-backup.nix # zfs backup from confuzer
+    ./refuzer-access.nix # read-only access to backup files
+    ./portfwd-healthcheck.nix # healthcheck for port 443
+    ./zfs-zed.nix # ZFS events -> ntfy
+    ./smart.nix # SMART warnings -> ntfy
+  ];
+
   boot.supportedFilesystems = [ "zfs" ];
   # REQUIRED: ZFS won't work without a hostId.
   # Generate with: head -c4 /dev/urandom | od -A none -t x4
