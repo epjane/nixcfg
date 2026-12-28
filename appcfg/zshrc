@@ -23,7 +23,7 @@ unsetopt APPEND_HISTORY
 setopt HIST_IGNORE_DUPS
 unsetopt HIST_IGNORE_ALL_DUPS
 unsetopt HIST_SAVE_NO_DUPS
-unsetopt HIST_FIND_NO_DUPS
+setopt HIST_FIND_NO_DUPS
 setopt HIST_IGNORE_SPACE
 unsetopt HIST_EXPIRE_DUPS_FIRST
 setopt SHARE_HISTORY
@@ -338,8 +338,14 @@ bindkey '^[[2~' overwrite-mode                                  # Insert key
 bindkey '^[[3~' delete-char                                     # Delete key
 bindkey '^[[C'  forward-char                                    # Right key
 bindkey '^[[D'  backward-char                                   # Left key
-bindkey '^[[5~' history-beginning-search-backward               # Page up key
-bindkey '^[[6~' history-beginning-search-forward                # Page down key
+bindkey '^[[5~' up-line-or-history                              # Page up key
+bindkey '^[[6~' down-line-or-history                            # Page down key
+
+# Up/Down: search history for entries starting with what's on the line
+bindkey '^[[A' history-beginning-search-backward                # Up arrow
+bindkey '^[[B' history-beginning-search-forward                 # Down arrow
+bindkey '^[OA' history-beginning-search-backward                # Up arrow (DECCKM/app-cursor mode, tmux)
+bindkey '^[OB' history-beginning-search-forward                 # Down arrow (DECCKM/app-cursor mode, tmux)
 
 # Navigate words with ctrl+arrow keys
 bindkey '^[[1;5D' backward-word                                 # Ctrl+Left - move left a word
