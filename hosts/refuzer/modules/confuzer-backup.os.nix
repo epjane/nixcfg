@@ -22,6 +22,7 @@ let
     brick/websites
 
     slick/minecraft
+    slick/database
     "
     remote_datasets="$(echo "$remote_datasets" | grep -v '^$')"
 
