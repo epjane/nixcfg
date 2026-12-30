@@ -109,7 +109,14 @@
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
-  services.openssh.enable = true; # auto opens port 22
+  services.openssh = {
+    enable = true; # auto opens port 22 in the firewall
+    settings = {
+      # disable password login, make sure to set up ssh keys first
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+    };
+  };
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ];
