@@ -25,6 +25,13 @@
         port = 2231;
         identityFile = "~/.ssh/confuzer";
       };
+
+      gandalf = {
+        user = "gandalf";
+        hostname = "drive.confuzer.cloud";
+        port = 2232;
+        identityFile = "~/.ssh/confuzer";
+      };
     };
   };
 }
