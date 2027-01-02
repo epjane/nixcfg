@@ -59,8 +59,8 @@
             specialArgs = { inherit username repoDir; };
             modules = [
               { system.stateVersion = stateVersion; }
-              hosts/f12/configuration.nix
-              hosts/f12/hardware-configuration.nix
+              ./hosts/f12/configuration.nix
+              ./hosts/f12/hardware-configuration.nix
               {
                 nixpkgs.overlays = [
                   nix-vscode-extensions.overlays.default
@@ -89,7 +89,7 @@
                   })
                 ];
                 home-manager.users.${username} = {
-                  imports = [ hosts/f12/home.nix ];
+                  imports = [ ./hosts/f12/home.nix ];
                   home.stateVersion = stateVersion;
                 };
               }
@@ -109,15 +109,15 @@
             specialArgs = { inherit username repoDir; };
             modules = [
               { system.stateVersion = stateVersion; }
-              hosts/refuzer/configuration.nix
-              hosts/refuzer/hardware-configuration.nix
+              ./hosts/refuzer/configuration.nix
+              ./hosts/refuzer/hardware-configuration.nix
               # home-manager.nixosModules.home-manager
               # {
               #   home-manager.extraSpecialArgs = { inherit username repoDir; };
               #   home-manager.useGlobalPkgs = true;
               #   home-manager.useUserPackages = true;
               #   home-manager.users.${username} = {
-              #     imports = [ hosts/refuzer/home.nix ];
+              #     imports = [ ./hosts/refuzer/home.nix ];
               #     home.stateVersion = stateVersion;
               #   };
               # }
