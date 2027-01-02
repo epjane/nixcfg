@@ -3,6 +3,15 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/master";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+    home-manager-unstable = {
+      url = "github:nix-community/home-manager/master";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -30,12 +39,16 @@
     inputs@{
       self,
       nixpkgs,
+      nixpkgs-unstable,
+      nix-darwin,
+      home-manager-unstable,
       home-manager,
       nixos-hardware,
       musnix,
       flake-programdb,
       nix-vscode-extensions,
       filmulator,
+      ...
     }:
     let
       repoDir = "/home/user/git/epjane/nixcfg";
@@ -121,6 +134,27 @@
               #     home.stateVersion = stateVersion;
               #   };
               # }
+            ];
+          };
+      };
+
+      darwinConfigurations = {
+        gandalf =
+          let
+            username = "gandalf";
+          in
+          nix-darwin.lib.darwinSystem {
+            specialArgs = { inherit inputs self username; };
+            modules = [
+              ./hosts/gandalf/configuration.nix
+              home-manager-unstable.darwinModules.home-manager
+              {
+                home-manager.extraSpecialArgs = { inherit inputs username; };
+                home-manager.useGlobalPkgs = true;
+                home-manager.useUserPackages = true;
+                home-manager.backupFileExtension = "backup";
+                home-manager.users.${username} = ./hosts/gandalf/home.nix;
+              }
             ];
           };
       };

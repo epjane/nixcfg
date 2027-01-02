@@ -138,12 +138,16 @@ add-zsh-hook preexec set-terminal-command-title
 # Aliases
 
 # nix
-NIXCFG="$HOME/git/epjane/nixcfg/"
+NIXCFG="$HOME/git/epjane/nixcfg/" # must end with / for rsync
 alias rb="sudo nixos-rebuild switch --flake $NIXCFG" #Re-Build
 alias nf="nano $NIXCFG/configuration.nix && rb" #Nix conFig
 alias hm="nano $NIXCFG/home.nix && rb" #Home Manager
-#Re-Build Refuzer
-alias rbr='nixos-rebuild switch --flake /home/user/git/epjane/nixcfg/#refuzer --target-host refuzer --build-host refuzer --ask-elevate-password --sudo'
+alias ev="nix eval $NIXCFG#nixosConfigurations.f12.config.system.build.toplevel.drvPath" #EVal
+alias evr="nix eval $NIXCFG#nixosConfigurations.refuzer.config.system.build.toplevel.drvPath" #EVal Refuzer
+alias evg="nix eval $NIXCFG#darwinConfigurations.gandalf.config.system.build.toplevel.drvPath" #EVal Gandalf
+alias rbr="nixos-rebuild switch --flake $NIXCFG#refuzer --target-host refuzer --build-host refuzer --ask-elevate-password --sudo" #Re-Build Refuzer
+alias rbg="rsync -az --delete --exclude .git --exclude 'result*' $NIXCFG gandalf:/Users/gandalf/nixcfg/ \
+  && ssh -t gandalf 'sudo darwin-rebuild switch --flake /Users/gandalf/nixcfg#gandalf'" #Re-Build Gandalf
 
 # clipboard
 alias c="wl-copy"
