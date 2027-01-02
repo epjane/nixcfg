@@ -64,7 +64,7 @@
         # keep the value from initial install, even though nixpkgs has been upgraded
         f12 =
           let
-            stateVersion = "25.05";
+            stateVersion = "26.11";
             username = "user";
           in
           nixpkgs.lib.nixosSystem {
