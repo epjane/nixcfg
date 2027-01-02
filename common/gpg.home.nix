@@ -1,12 +1,7 @@
-{
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 
 {
-  home.packages = with pkgs; [
-    pinentry-gnome3
-  ];
+  home.packages = with pkgs; [ pinentry-gnome3 ];
 
   programs.gpg.enable = true;
 

@@ -1,11 +1,5 @@
-{
-  pkgs,
-  config,
-  ...
-}:
-{
-  home.packages = with pkgs; [
-  ];
+{ pkgs, config, ... }: {
+  home.packages = with pkgs; [ ];
 
   programs.zsh = {
     enable = true;

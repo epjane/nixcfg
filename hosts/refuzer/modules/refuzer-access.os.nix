@@ -1,7 +1,4 @@
-{
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 
 let
   usersDir = "/var/lib/refuzer-users";
@@ -44,9 +41,7 @@ let
 
 in
 {
-  systemd.tmpfiles.rules = [
-    "d ${usersDir} 0750 caddy caddy -"
-  ];
+  systemd.tmpfiles.rules = [ "d ${usersDir} 0750 caddy caddy -" ];
 
   users.groups.www-data = {
     gid = 33;

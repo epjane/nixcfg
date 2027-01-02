@@ -47,6 +47,10 @@
         '';
       });
     })
+
+    (_final: prev: {
+      nixfmt-tree = prev.nixfmt-tree.override { settings.formatter.nixfmt.options = [ "--strict" ]; };
+    })
   ];
 
   my.gestures.users = [ username ];

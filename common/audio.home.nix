@@ -1,8 +1,4 @@
-{
-  config,
-  pkgs,
-  ...
-}:
+{ config, pkgs, ... }:
 
 let
   reaper-pw-jack = pkgs.reaper.overrideAttrs (old: {

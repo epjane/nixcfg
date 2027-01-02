@@ -1,12 +1,7 @@
-{
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 
 {
-  home.packages = with pkgs; [
-    kdePackages.konsole
-  ];
+  home.packages = with pkgs; [ kdePackages.konsole ];
 
   xdg.configFile."konsolerc".text = ''
     [Desktop Entry]

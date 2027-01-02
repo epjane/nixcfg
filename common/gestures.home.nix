@@ -1,3 +1,1 @@
-_: {
-  home.file.".config/libinput-gestures.conf".source = ../appcfg/libinput-gestures.conf;
-}
+_: { home.file.".config/libinput-gestures.conf".source = ../appcfg/libinput-gestures.conf; }

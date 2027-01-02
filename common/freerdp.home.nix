@@ -12,7 +12,5 @@ let
   });
 in
 {
-  home.packages = with pkgs; [
-    freerdp-fixed
-  ];
+  home.packages = with pkgs; [ freerdp-fixed ];
 }
