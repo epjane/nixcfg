@@ -36,18 +36,18 @@
   };
 
   outputs =
-    inputs@{ ... }:
+    inputs@{ self, ... }:
     let
       repoDir = "/home/user/git/epjane/nixcfg";
     in
     {
       nixosConfigurations = {
-        f12 = import ./hosts/f12 { inherit inputs repoDir; };
-        refuzer = import ./hosts/refuzer { inherit inputs; };
+        f12 = import ./hosts/f12 { inherit inputs self repoDir; };
+        refuzer = import ./hosts/refuzer { inherit inputs self; };
       };
 
       darwinConfigurations = {
-        gandalf = import ./hosts/gandalf { inherit inputs; };
+        gandalf = import ./hosts/gandalf { inherit inputs self; };
       };
     };
 }

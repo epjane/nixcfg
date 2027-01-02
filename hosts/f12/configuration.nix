@@ -15,7 +15,7 @@
     inputs.musnix.nixosModules.musnix
 
     ../../common
-    ../../common/command-not-found.nix
+    ../../common/command-not-found.os.nix
     ../../common/locale.os.nix # language and localization
     ../../common/docker.os.nix # docker config and group
     ../../common/fw-ssd-trim.os.nix

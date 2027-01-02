@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, self, ... }:
 let
   stateVersion = "26.11";
   username = "user";
@@ -27,6 +27,9 @@ inputs.nixpkgs.lib.nixosSystem {
       #     programs.home-manager.enable = true;
       #   };
       # };
+
+      # Store a copy of the config in /etc/current-nixcfg
+      environment.etc."current-nixcfg".source = self;
     }
   ];
 }

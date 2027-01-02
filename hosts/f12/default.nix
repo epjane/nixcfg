@@ -1,4 +1,9 @@
-{ inputs, repoDir, ... }:
+{
+  inputs,
+  self,
+  repoDir,
+  ...
+}:
 let
   # stateVersion determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
@@ -36,6 +41,9 @@ inputs.nixpkgs.lib.nixosSystem {
           programs.home-manager.enable = true;
         };
       };
+
+      # Store a copy of the config in /etc/current-nixcfg
+      environment.etc."current-nixcfg".source = self;
     }
   ];
 }

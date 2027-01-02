@@ -2,16 +2,12 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{
-  pkgs,
-  username,
-  ...
-}:
+{ pkgs, username, ... }:
 
 {
   imports = [
     ../../common
-    ../../common/command-not-found.nix
+    ../../common/command-not-found.os.nix
     ../../common/locale.os.nix # language and localization
     ../../common/no-sleep.os.nix # prevent the server from sleeping/hibernating
     ../../common/zfs-zed.os.nix # ZFS events -> ntfy
@@ -124,9 +120,4 @@
   # networking.firewall.allowedUDPPorts = [ ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
-
-  # Copy the NixOS configuration file and link it from the resulting system
-  # (/run/current-system/configuration.nix). This is useful in case you
-  # accidentally delete configuration.nix.
-  # system.copySystemConfiguration = true;
 }

@@ -1,9 +1,9 @@
-{ inputs, ... }:
+{ inputs, self, ... }:
 let
   username = "gandalf";
 in
 inputs.nix-darwin.lib.darwinSystem {
-  specialArgs = { inherit inputs username; };
+  specialArgs = { inherit inputs self username; };
 
   modules = [
     ./configuration.nix
@@ -30,6 +30,9 @@ inputs.nix-darwin.lib.darwinSystem {
           programs.home-manager.enable = true;
         };
       };
+
+      # Store a copy of the config in /etc/current-nixcfg
+      environment.etc."current-nixcfg".source = self;
     }
   ];
 }
