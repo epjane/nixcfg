@@ -364,11 +364,13 @@ bindkey '^[u' undo                                              # Alt+U - undo l
 # so this will make it stop at any symbol (such as / or -) when jumping/deleting words
 export WORDCHARS=
 
-unsetopt AUTO_REMOVE_SLASH
 setopt AUTO_PARAM_SLASH
 
+setopt COMPLETE_IN_WORD        # complete from the cursor, not from the end of the word
+setopt ALWAYS_TO_END           # after a full match inserted mid-word, park the cursor after it
+
 #prioritize matching case for tab complete, and if none found try any case:
-zstyle ':completion:*' matcher-list 'm:{a-z}={a-z}' 'm:{a-zA-Z}={A-Za-z}'
+zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}'
 
 
 # Plugins
