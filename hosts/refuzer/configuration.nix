@@ -10,7 +10,8 @@
 
 {
   imports = [
-    ../../common/flakes.os.nix # "experimental" flake features
+    ../../common
+    ../../common/command-not-found.nix
     ../../common/locale.os.nix # language and localization
     ../../common/no-sleep.os.nix # prevent the server from sleeping/hibernating
     ../../common/zfs-zed.os.nix # ZFS events -> ntfy

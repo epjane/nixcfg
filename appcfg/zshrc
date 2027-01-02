@@ -146,8 +146,8 @@ alias ev="nix eval $NIXCFG#nixosConfigurations.f12.config.system.build.toplevel.
 alias evr="nix eval $NIXCFG#nixosConfigurations.refuzer.config.system.build.toplevel.drvPath" #EVal Refuzer
 alias evg="nix eval $NIXCFG#darwinConfigurations.gandalf.config.system.build.toplevel.drvPath" #EVal Gandalf
 alias rbr="nixos-rebuild switch --flake $NIXCFG#refuzer --target-host refuzer --build-host refuzer --ask-elevate-password --sudo" #Re-Build Refuzer
-alias rbg="rsync -az --delete --exclude .git --exclude 'result*' $NIXCFG gandalf:/Users/gandalf/nixcfg/ \
-  && ssh -t gandalf 'sudo darwin-rebuild switch --flake /Users/gandalf/nixcfg#gandalf'" #Re-Build Gandalf
+alias rbg="rsync -az --delete --exclude .git --exclude 'result*' $NIXCFG gandalf:~/nixcfg/ \
+  && ssh -t gandalf 'sudo darwin-rebuild switch --flake ~/nixcfg#gandalf'" #Re-Build Gandalf
 
 # clipboard
 alias c="wl-copy"

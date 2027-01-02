@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797017583,
-        "narHash": "sha256-Y8z8OzNyJI8KLoM6beFIm3e4rc+ynmWQXj3TlxBHXj8=",
+        "lastModified": 1798881621,
+        "narHash": "sha256-IK4F0WitK0iLmgcEHG8gVPqm/9NV4mlXs8awJEC30+I=",
         "ref": "refs/heads/main",
-        "rev": "8fce888f18fcadbe0454760c45069d489607a82c",
-        "revCount": 1,
+        "rev": "cfae402190ca93448314d51ce05d97db10dd2a06",
+        "revCount": 2,
         "type": "git",
         "url": "https://codeberg.org/epjane/nix-filmulator"
       },

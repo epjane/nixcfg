@@ -1,16 +1,9 @@
 {
   pkgs,
   config,
-  username,
   ...
 }:
 {
-  programs.home-manager.enable = true;
-  home.stateVersion = "27.05";
-
-  home.username = username;
-  home.homeDirectory = "/Users/${username}";
-
   home.packages = with pkgs; [
   ];
 

@@ -4,13 +4,19 @@
 
 {
   pkgs,
+  lib,
+  inputs,
   username,
   ...
 }:
 
 {
   imports = [
-    ../../common/flakes.os.nix # "experimental" flake features
+    inputs.nixos-hardware.nixosModules.framework-12-13th-gen-intel
+    inputs.musnix.nixosModules.musnix
+
+    ../../common
+    ../../common/command-not-found.nix
     ../../common/locale.os.nix # language and localization
     ../../common/docker.os.nix # docker config and group
     ../../common/fw-ssd-trim.os.nix
@@ -23,6 +29,25 @@
     ../../common/steam.os.nix # high octane gaming
 
     ./modules/keyboard-mapping.os.nix # remap keyboard keys
+  ];
+
+  nixpkgs.overlays = [
+    inputs.nix-vscode-extensions.overlays.default
+    inputs.filmulator.overlays.default
+
+    # Eddie UI needs mono vendored inside its own lib dir, otherwise the
+    # wrapper points at a mono that isn't in its RPATH.
+    (final: prev: {
+      eddie = prev.eddie.overrideAttrs (old: {
+        postFixup = (old.postFixup or "") + ''
+          cp -L ${final.mono}/bin/mono $out/lib/eddie-ui/mono
+          chmod +x $out/lib/eddie-ui/mono
+
+          substituteInPlace $out/bin/eddie-ui --replace-fail \
+            '${final.mono}/bin/mono' "$out/lib/eddie-ui/mono"
+        '';
+      });
+    })
   ];
 
   my.gestures.users = [ username ];

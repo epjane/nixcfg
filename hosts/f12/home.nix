@@ -1,14 +1,9 @@
 {
   pkgs,
-  username,
   ...
 }:
 
 {
-  programs.home-manager.enable = true;
-  home.username = username;
-  home.homeDirectory = "/home/${username}";
-
   imports = [
     ../../common/default-apps.home.nix # mime types
     ../../common/konsole.home.nix # replace gnome console with KDE konsole

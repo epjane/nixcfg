@@ -132,3 +132,22 @@ to this:
 ```
 
 Then run `rb`, which is aliased to `sudo nixos-rebuild switch --flake /home/user/git/epjane/nixcfg/`.
+
+### Bumping stateVersion
+
+The stateVersion can (and should) be bumped when reinstalling, but it can also be bumped if you verify
+that it causes no changes. First make sure there are no pending git changes. Before editing the value, run
+`nix build ".#nixosConfigurations.f12.config.system.build.toplevel" --no-link --print-out-paths > /tmp/old`
+
+Then edit the stateVersion (don't commit to git yet) and run
+`nix build ".#nixosConfigurations.f12.config.system.build.toplevel" --no-link --print-out-paths > /tmp/new`
+
+To verify that the change was inert:
+`diff <(cat /tmp/old) <(cat /tmp/new) && echo "IDENTICAL PATH -> inert"`
+
+If they are not the same, it is safest to not bump the version, but you can investigate with:
+
+```sh
+nix-shell -p nix-diff --command 'nix-diff "$(cat /tmp/old)" "$(cat /tmp/new)"'
+diff -r "$(cat /tmp/old)/etc" "$(cat /tmp/new)/etc" #empty diff means generated service configs are unchanged
+```
