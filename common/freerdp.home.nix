@@ -1,10 +1,6 @@
-{
-  pkgs,
-  ...
-}:
-
+{ pkgs, ... }:
 let
-  freerdp-fixed = pkgs.freerdp.overrideAttrs (old: {
+  freerdp-fixed = pkgs.freerdp.overrideAttrs (_old: {
     version = "3.33.1";
 
     src = pkgs.fetchFromGitHub {

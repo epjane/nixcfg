@@ -41,6 +41,7 @@
     godot
     arduino-ide
     nixfmt
+    nixfmt-tree
 
     # Documents
     libreoffice

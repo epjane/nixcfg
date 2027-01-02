@@ -36,20 +36,7 @@
   };
 
   outputs =
-    inputs@{
-      self,
-      nixpkgs,
-      nixpkgs-unstable,
-      nix-darwin,
-      home-manager-unstable,
-      home-manager,
-      nixos-hardware,
-      musnix,
-      flake-programdb,
-      nix-vscode-extensions,
-      filmulator,
-      ...
-    }:
+    inputs@{ self, ... }:
     let
       repoDir = "/home/user/git/epjane/nixcfg";
     in

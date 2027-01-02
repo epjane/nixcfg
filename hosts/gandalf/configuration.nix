@@ -1,10 +1,9 @@
 {
   pkgs,
-  lib,
-  inputs,
   self,
   ...
 }:
+
 {
   imports = [
     ../../common
