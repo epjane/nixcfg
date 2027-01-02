@@ -36,7 +36,7 @@
   };
 
   outputs =
-    inputs@{ self, ... }:
+    inputs@{ ... }:
     let
       repoDir = "/home/user/git/epjane/nixcfg";
     in
@@ -47,7 +47,7 @@
       };
 
       darwinConfigurations = {
-        gandalf = import ./hosts/gandalf { inherit inputs self; };
+        gandalf = import ./hosts/gandalf { inherit inputs; };
       };
     };
 }

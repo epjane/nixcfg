@@ -1,9 +1,9 @@
-{ inputs, self, ... }:
+{ inputs, ... }:
 let
   username = "gandalf";
 in
 inputs.nix-darwin.lib.darwinSystem {
-  specialArgs = { inherit inputs self username; };
+  specialArgs = { inherit inputs username; };
 
   modules = [
     ./configuration.nix

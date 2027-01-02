@@ -1,6 +1,5 @@
 {
   pkgs,
-  self,
   ...
 }:
 
@@ -11,9 +10,6 @@
 
   environment.systemPackages = with pkgs; [
   ];
-
-  # Set Git commit hash for darwin-version.
-  system.configurationRevision = self.rev or self.dirtyRev or null;
 
   # This doesn't replace the mac's built-in SSH server, it just manages the configuration
   services.openssh = {
