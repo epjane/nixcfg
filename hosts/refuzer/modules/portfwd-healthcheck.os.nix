@@ -1,6 +1,6 @@
 {
   pkgs,
-  user,
+  username,
   ...
 }:
 
@@ -73,7 +73,7 @@ in
     description = "Port forward health check (ntfy alert)";
     serviceConfig = {
       Type = "oneshot";
-      User = user;
+      User = username;
       EnvironmentFile = ntfyEnvFile;
       # was /tmp/.portfwd-status (tmpfs-cleanable, world-writable dir)
       StateDirectory = "portfwd-healthcheck";

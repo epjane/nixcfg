@@ -52,11 +52,11 @@
         f12 =
           let
             stateVersion = "25.05";
-            user = "user";
+            username = "user";
           in
           nixpkgs.lib.nixosSystem {
             system = "x86_64-linux";
-            specialArgs = { inherit user repoDir; };
+            specialArgs = { inherit username repoDir; };
             modules = [
               { system.stateVersion = stateVersion; }
               hosts/f12/configuration.nix
@@ -80,7 +80,7 @@
               }
               home-manager.nixosModules.home-manager
               {
-                home-manager.extraSpecialArgs = { inherit user repoDir; };
+                home-manager.extraSpecialArgs = { inherit username repoDir; };
                 home-manager.useGlobalPkgs = true;
                 home-manager.useUserPackages = true;
                 nixpkgs.overlays = [
@@ -88,7 +88,7 @@
                     filmulator = inputs.filmulator.packages.${prev.stdenv.hostPlatform.system}.default;
                   })
                 ];
-                home-manager.users.${user} = {
+                home-manager.users.${username} = {
                   imports = [ hosts/f12/home.nix ];
                   home.stateVersion = stateVersion;
                 };
@@ -102,21 +102,21 @@
         refuzer =
           let
             stateVersion = "26.11";
-            user = "user";
+            username = "user";
           in
           nixpkgs.lib.nixosSystem {
             system = "x86_64-linux";
-            specialArgs = { inherit user repoDir; };
+            specialArgs = { inherit username repoDir; };
             modules = [
               { system.stateVersion = stateVersion; }
               hosts/refuzer/configuration.nix
               hosts/refuzer/hardware-configuration.nix
               # home-manager.nixosModules.home-manager
               # {
-              #   home-manager.extraSpecialArgs = { inherit user repoDir; };
+              #   home-manager.extraSpecialArgs = { inherit username repoDir; };
               #   home-manager.useGlobalPkgs = true;
               #   home-manager.useUserPackages = true;
-              #   home-manager.users.${user} = {
+              #   home-manager.users.${username} = {
               #     imports = [ hosts/refuzer/home.nix ];
               #     home.stateVersion = stateVersion;
               #   };

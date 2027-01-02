@@ -4,7 +4,7 @@
 
 {
   pkgs,
-  user,
+  username,
   ...
 }:
 
@@ -25,8 +25,8 @@
     ./modules/keyboard-mapping.os.nix # remap keyboard keys
   ];
 
-  my.gestures.users = [ user ];
-  my.docker.users = [ user ];
+  my.gestures.users = [ username ];
+  my.docker.users = [ username ];
 
   # Bootloader
   boot.loader.systemd-boot.enable = true;
@@ -58,8 +58,7 @@
   services.printing.enable = true;
 
   # User account
-  users.users.${user} = {
-    # username is "user"
+  users.users.${username} = {
     isNormalUser = true;
     description = "Jane V.";
     extraGroups = [

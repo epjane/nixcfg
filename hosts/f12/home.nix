@@ -1,13 +1,13 @@
 {
   pkgs,
-  user,
+  username,
   ...
 }:
 
 {
   programs.home-manager.enable = true;
-  home.username = user;
-  home.homeDirectory = "/home/${user}";
+  home.username = username;
+  home.homeDirectory = "/home/${username}";
 
   imports = [
     ../../common/default-apps.home.nix # mime types
